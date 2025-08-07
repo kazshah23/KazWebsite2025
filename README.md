@@ -1,36 +1,175 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kazmain Shah - Portfolio Website
 
-## Getting Started
+A high-end, modern portfolio website built with Next.js 14, TypeScript, and advanced animations. Features a tech-savvy design with 3D effects, smooth transitions, and an elegant dark/light theme system.
 
-First, run the development server:
+## 🚀 Features
 
+- **Modern Tech Stack**: Next.js 14, TypeScript, Tailwind CSS
+- **Advanced Animations**: Framer Motion, Three.js for 3D effects, GSAP
+- **Interactive Particle Background**: Dynamic particle system with connections
+- **3D Hero Section**: Rotating wireframe geometry with particle effects
+- **Smooth Scrolling**: Intersection Observer for scroll-triggered animations
+- **Dark/Light Theme**: Seamless theme switching with persistence
+- **Project Filtering**: Interactive category-based project showcase
+- **Timeline Experience**: Animated work experience timeline
+- **Contact Form**: EmailJS integration for direct messaging
+- **Responsive Design**: Mobile-first, fully responsive layout
+- **Performance Optimized**: Lazy loading, code splitting, and optimized assets
+
+## 🛠️ Technologies Used
+
+### Frontend
+- Next.js 14 (App Router)
+- TypeScript
+- React 18
+- Tailwind CSS
+
+### Animations & 3D
+- Framer Motion
+- Three.js / React Three Fiber
+- GSAP
+- React Type Animation
+- TSParticles
+
+### Utilities
+- EmailJS (Contact Form)
+- React Icons
+- React Intersection Observer
+
+## 📦 Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd kazmain-portfolio
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Set up environment variables:
+Create a `.env.local` file and add your EmailJS credentials:
+```env
+NEXT_PUBLIC_EMAILJS_SERVICE_ID=your_service_id
+NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=your_template_id
+NEXT_PUBLIC_EMAILJS_USER_ID=your_user_id
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Add required assets:
+- Add your profile image to `/public/images/LinkedinKaz2.jpg`
+- Add your resume to `/public/Kazmain_Resume_2025.pdf`
 
-## Learn More
+5. Run the development server:
+```bash
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Open [http://localhost:3000](http://localhost:3000) to view the portfolio.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📁 Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+├── app/
+│   ├── globals.css        # Global styles and Tailwind directives
+│   ├── layout.tsx         # Root layout with theme provider
+│   ├── page.tsx           # Main portfolio page
+│   ├── loading.tsx        # Loading state
+│   ├── error.tsx          # Error boundary
+│   └── not-found.tsx      # 404 page
+├── components/
+│   ├── sections/
+│   │   ├── Hero.tsx       # 3D hero section with particles
+│   │   ├── About.tsx      # Skills and education
+│   │   ├── Experience.tsx # Work timeline
+│   │   ├── Projects.tsx   # Project showcase with filters
+│   │   └── Contact.tsx    # Contact form and info
+│   └── ui/
+│       ├── Navigation.tsx # Responsive navbar
+│       └── Footer.tsx     # Site footer
+├── contexts/
+│   └── ThemeContext.tsx   # Dark/light theme management
+├── data/
+│   └── portfolio.ts       # Portfolio data and content
+└── hooks/
+    └── useScrollAnimation.ts # Scroll-triggered animations
+```
 
-## Deploy on Vercel
+## 🎨 Customization
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Update Personal Information
+Edit `src/data/portfolio.ts` to update:
+- Personal details
+- Education
+- Work experience
+- Projects
+- Skills
+- Contact information
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Theme Colors
+Modify the color palette in `tailwind.config.ts`:
+- Primary colors
+- Accent colors
+- Background/foreground colors
+
+### Animations
+Adjust animation settings in:
+- `tailwind.config.ts` for CSS animations
+- Individual component files for Framer Motion animations
+- `src/app/page.tsx` for particle configuration
+
+## 📧 EmailJS Setup
+
+1. Create an account at [EmailJS](https://www.emailjs.com/)
+2. Create a new service (Gmail, Outlook, etc.)
+3. Create an email template
+4. Get your Service ID, Template ID, and User ID
+5. Update the IDs in `src/components/sections/Contact.tsx`
+
+## 🚀 Deployment
+
+### Vercel (Recommended)
+```bash
+npm run build
+vercel
+```
+
+### Other Platforms
+```bash
+npm run build
+npm start
+```
+
+## 📱 Browser Support
+
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
+- Mobile browsers
+
+## 🔧 Development Scripts
+
+```bash
+npm run dev       # Start development server
+npm run build     # Build for production
+npm start         # Start production server
+npm run lint      # Run ESLint
+```
+
+## 📄 License
+
+This project is open source and available under the MIT License.
+
+## 👤 Contact
+
+**Kazmain Shah**
+- Email: kshah228@illinois.edu
+- Location: Hoffman Estates, Illinois
+- GitHub: [kazshah23](https://github.com/kazshah23)
+- LinkedIn: [kazmainshah](https://www.linkedin.com/in/kazmainshah)
+
+---
+
+Built with ❤️ using Next.js and modern web technologies
