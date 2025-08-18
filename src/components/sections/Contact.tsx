@@ -45,7 +45,7 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" className="py-20 relative">
+    <section id="contact" className="py-20 md:py-20 pt-24 relative">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-accent-500/5 to-transparent" />
       
       <motion.div
@@ -91,7 +91,7 @@ export default function Contact() {
 
           <motion.div variants={itemVariants}>
             <div className="glass-effect rounded-2xl p-8 h-full">
-              <h3 className="text-2xl font-bold mb-6 gradient-text">Let&apos;s Connect</h3>
+              <h3 className="text-2xl font-bold mb-6 gradient-text">Let's Connect</h3>
               
               <div className="flex gap-4">
                 {[

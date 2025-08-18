@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import ChatBot from "@/components/chat/ChatBot";
+import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -31,6 +32,7 @@ export default function RootLayout({
         <ThemeProvider>
           {children}
           <ChatBot />
+          <Analytics />
         </ThemeProvider>
       </body>
     </html>

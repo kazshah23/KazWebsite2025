@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { FiGithub, FiLinkedin, FiMail, FiDownload, FiArrowRight, FiCode, FiDatabase, FiCloud, FiCpu } from 'react-icons/fi';
+import { FiGithub, FiLinkedin, FiMail, FiDownload, FiArrowRight, FiCpu } from 'react-icons/fi';
 import { portfolioData } from '@/data/portfolio';
 import Terminal from '@/components/ui/Terminal';
 import ParticleBackground from '@/components/effects/ParticleBackground';
@@ -26,20 +26,13 @@ export default function HeroModern() {
       y: 0,
       transition: {
         duration: 0.5,
-        ease: "easeOut",
       },
     },
   };
 
-  const floatingIcons = [
-    { Icon: FiCode, delay: 0, x: '10%', y: '20%' },
-    { Icon: FiDatabase, delay: 1, x: '80%', y: '30%' },
-    { Icon: FiCloud, delay: 2, x: '15%', y: '70%' },
-    { Icon: FiCode, delay: 1.5, x: '75%', y: '60%' },
-  ];
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 md:pt-0">
       {/* Gradient Background that fades stars */}
       <div className="absolute inset-0 bg-gradient-to-b from-background via-background/80 to-background z-0" />
       

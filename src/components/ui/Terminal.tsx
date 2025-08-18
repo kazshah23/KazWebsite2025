@@ -1,12 +1,13 @@
 'use client';
 
+import React from 'react';
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { portfolioData } from '@/data/portfolio';
 
 interface Command {
   input: string;
-  output: string | JSX.Element;
+  output: string | React.ReactElement;
 }
 
 export default function Terminal() {
@@ -16,7 +17,7 @@ export default function Terminal() {
   const terminalRef = useRef<HTMLDivElement>(null);
 
   // Available commands
-  const availableCommands: { [key: string]: () => string | JSX.Element } = {
+  const availableCommands: { [key: string]: () => string | React.ReactElement } = {
     help: () => `Available commands:
   • whoami          - About me
   • skills          - List technical skills  
@@ -132,8 +133,14 @@ Just kidding! Use ':q!' or better yet, 'clear'`,
     return () => clearInterval(interval);
   }, []);
 
-  // Auto-type demo sequence - infinite loop
+  // Auto-type demo sequence - disabled on mobile for performance
   useEffect(() => {
+    // Skip auto-typing on mobile devices
+    if (window.innerWidth < 768) {
+      setCurrentInput('');
+      return;
+    }
+    
     let isMounted = true;
     
     const demoSequence = async () => {
@@ -214,7 +221,7 @@ Just kidding! Use ':q!' or better yet, 'clear'`,
     
     if (trimmedInput === '') return;
     
-    let output: string | JSX.Element = `Command not found: ${trimmedInput}. Type 'help' for available commands.`;
+    let output: string | React.ReactElement = `Command not found: ${trimmedInput}. Type 'help' for available commands.`;
     
     if (trimmedInput in availableCommands) {
       const result = availableCommands[trimmedInput]();
@@ -243,24 +250,24 @@ Just kidding! Use ':q!' or better yet, 'clear'`,
     >
       <div className="glass-effect border border-primary-500/20 rounded-lg overflow-hidden shadow-2xl shadow-primary-500/10">
         {/* Terminal Header */}
-        <div className="bg-gray-900/90 px-4 py-2 flex items-center justify-between border-b border-gray-700/50">
+        <div className="bg-gray-900/90 dark:bg-gray-900/90 px-4 py-2 flex items-center justify-between border-b border-gray-700/50 dark:border-gray-700/50">
           <div className="flex gap-2">
             <div className="w-3 h-3 rounded-full bg-red-500" />
             <div className="w-3 h-3 rounded-full bg-yellow-500" />
             <div className="w-3 h-3 rounded-full bg-green-500" />
           </div>
-          <span className="text-xs text-gray-400 font-mono">kazmain@portfolio:~</span>
+          <span className="text-xs text-gray-300 dark:text-gray-400 font-mono">kazmain@portfolio:~</span>
         </div>
         
         {/* Terminal Body */}
         <div 
           ref={terminalRef}
-          className="bg-black/80 backdrop-blur-sm p-4 h-72 overflow-y-auto font-mono text-sm scrollbar-thin scrollbar-thumb-primary-500/20 scrollbar-track-transparent"
+          className="bg-gray-900/95 dark:bg-black/80 backdrop-blur-sm p-4 h-72 overflow-y-auto font-mono text-sm scrollbar-thin scrollbar-thumb-primary-500/20 scrollbar-track-transparent"
         >
           <div className="text-green-400 mb-2">
             Welcome to Kazmain's Portfolio Terminal v1.0.0
             <br />
-            <span className="text-gray-500">Auto-showcase mode active...</span>
+            <span className="text-gray-400 dark:text-gray-500">Auto-showcase mode active...</span>
           </div>
           
           {/* Command History */}
@@ -294,12 +301,12 @@ Just kidding! Use ':q!' or better yet, 'clear'`,
         </div>
         
         {/* Terminal Footer */}
-        <div className="bg-gray-900/90 px-4 py-1.5 border-t border-gray-700/50">
+        <div className="bg-gray-900/90 dark:bg-gray-900/90 px-4 py-1.5 border-t border-gray-700/50 dark:border-gray-700/50">
           <div className="flex justify-between items-center">
-            <span className="text-xs text-gray-500">
+            <span className="text-xs text-gray-300 dark:text-gray-500">
               Auto-showcase mode
             </span>
-            <span className="text-xs text-gray-500 hidden sm:block">
+            <span className="text-xs text-gray-300 dark:text-gray-500 hidden sm:block">
               Displaying portfolio information...
             </span>
           </div>

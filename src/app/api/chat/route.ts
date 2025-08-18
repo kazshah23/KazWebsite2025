@@ -62,7 +62,6 @@ ${project.title} (${project.date})
 - ${project.description}
 - Technologies: ${project.technologies.join(', ')}
 - Features: ${project.features.join(', ')}
-${project.impact ? `- Impact: ${project.impact}` : ''}
 `).join('\n')}
 
 SECURITY RULES:

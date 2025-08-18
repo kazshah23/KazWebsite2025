@@ -4,7 +4,7 @@ import { useState, useRef } from 'react';
 import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { portfolioData } from '@/data/portfolio';
-import { FiCalendar, FiMapPin, FiTrendingUp, FiUsers, FiTarget, FiZap, FiArrowRight, FiX, FiCode } from 'react-icons/fi';
+import { FiCalendar, FiTrendingUp, FiUsers, FiTarget, FiZap, FiArrowRight, FiX, FiCode } from 'react-icons/fi';
 import Image from 'next/image';
 
 // Create unique impact summaries for each experience
@@ -56,30 +56,30 @@ function ExperienceCard({ experience, isActive, onClick, step, isAnyActive }: {
       scale: 1,
       opacity: 1,
       zIndex: 10,
-      transition: { duration: 0.4, ease: "easeInOut" }
+      transition: { duration: 0.4 }
     },
     dimmed: {
       scale: 0.98,
       opacity: 0.4,
       zIndex: 5,
-      transition: { duration: 0.4, ease: "easeInOut" }
+      transition: { duration: 0.4 }
     },
     expanded: {
       scale: 1,
       opacity: 1,
       zIndex: 20,
-      transition: { duration: 0.4, ease: "easeInOut", delay: 0.1 }
+      transition: { duration: 0.4, delay: 0.1 }
     }
   };
 
   const contentVariants = {
     collapsed: {
       height: "auto",
-      transition: { duration: 0.3, ease: "easeInOut" }
+      transition: { duration: 0.3 }
     },
     expanded: {
       height: "auto",
-      transition: { duration: 0.5, ease: "easeInOut", delay: 0.2 }
+      transition: { duration: 0.5, delay: 0.2 }
     }
   };
 
@@ -399,7 +399,7 @@ function ExperienceCard({ experience, isActive, onClick, step, isAnyActive }: {
                         {(() => {
                           const metricsFound = new Set();
                           const labelsUsed = new Set();
-                          const metrics = [];
+                          const metrics: Array<{ value: string; label: string }> = [];
                           
                           experience.responsibilities.forEach((responsibility, respIdx) => {
                             const matches = responsibility.matchAll(/(\d{1,3}(?:,\d{3})*\+|\d+%|\$[\d,]+\+?|[\d.]+%)/g);
@@ -645,7 +645,7 @@ export default function ExperienceJourney() {
   };
 
   return (
-    <section id="experience" className="py-20 relative overflow-hidden">
+    <section id="experience" className="py-20 md:py-20 pt-24 relative overflow-hidden">
       {/* Background Elements */}
       <div className="absolute inset-0">
         <div className="absolute top-20 left-10 w-72 h-72 bg-primary-500/10 rounded-full blur-3xl" />

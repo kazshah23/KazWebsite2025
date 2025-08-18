@@ -37,8 +37,9 @@ export default function ParticleBackground() {
     };
     resizeCanvas();
 
-    // Initialize particles with many more stars
-    const particleCount = window.innerWidth < 768 ? 1000 : 2000;
+    // Initialize particles - drastically reduced for performance
+    const isMobile = window.innerWidth < 768;
+    const particleCount = isMobile ? 50 : 200;
     const particles: Particle[] = [];
     
     for (let i = 0; i < particleCount; i++) {
@@ -115,16 +116,18 @@ export default function ParticleBackground() {
         if (particle.y < -particle.radius) particle.y = canvas.height + particle.radius;
         if (particle.y > canvas.height + particle.radius) particle.y = -particle.radius;
 
-        // Mouse interaction - creates a repulsion/attraction effect
-        const dx = mouseRef.current.x - particle.x;
-        const dy = mouseRef.current.y - particle.y;
-        const distance = Math.sqrt(dx * dx + dy * dy);
-        
-        if (distance < 150) {
-          const force = (150 - distance) / 150;
-          // Create a swirl effect around mouse
-          particle.vx += (dy / distance) * force * 0.05;
-          particle.vy -= (dx / distance) * force * 0.05;
+        // Mouse interaction - disabled on mobile for performance
+        if (!isMobile) {
+          const dx = mouseRef.current.x - particle.x;
+          const dy = mouseRef.current.y - particle.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          
+          if (distance < 150) {
+            const force = (150 - distance) / 150;
+            // Create a swirl effect around mouse
+            particle.vx += (dy / distance) * force * 0.05;
+            particle.vy -= (dx / distance) * force * 0.05;
+          }
         }
 
         // Maintain minimum speed to keep particles moving
@@ -145,71 +148,81 @@ export default function ParticleBackground() {
         particle.opacity = particle.brightness + Math.sin(particle.twinklePhase) * twinkleIntensity;
         particle.opacity = Math.max(0.3, Math.min(0.95, particle.opacity));
 
-        // Draw star-like particle
+        // Draw star-like particle - simplified on mobile
         const drawStar = () => {
-          // Draw subtle cross/spike pattern for star effect
-          if (particle.starType === 'large' || (particle.starType === 'medium' && Math.random() > 0.3)) {
-            ctx.save();
-            ctx.globalAlpha = particle.opacity * 0.5;
-            ctx.strokeStyle = particle.color;
-            ctx.lineWidth = particle.starType === 'large' ? 1 : 0.6;
-            ctx.lineCap = 'round';
+          if (isMobile) {
+            // Simple dots for mobile - much faster
+            ctx.beginPath();
+            ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${particle.opacity})`;
+            ctx.fill();
+          } else {
+            // Draw subtle cross/spike pattern for star effect
+            if (particle.starType === 'large' || (particle.starType === 'medium' && Math.random() > 0.3)) {
+              ctx.save();
+              ctx.globalAlpha = particle.opacity * 0.5;
+              ctx.strokeStyle = particle.color;
+              ctx.lineWidth = particle.starType === 'large' ? 1 : 0.6;
+              ctx.lineCap = 'round';
+              
+              // Draw subtle spikes
+              const spikeLength = particle.radius * (particle.starType === 'large' ? 2.5 : 2);
+              
+              ctx.beginPath();
+              // Vertical spike
+              ctx.moveTo(particle.x, particle.y - spikeLength);
+              ctx.lineTo(particle.x, particle.y + spikeLength);
+              // Horizontal spike
+              ctx.moveTo(particle.x - spikeLength, particle.y);
+              ctx.lineTo(particle.x + spikeLength, particle.y);
+              
+              ctx.stroke();
+              ctx.restore();
+            }
             
-            // Draw subtle spikes
-            const spikeLength = particle.radius * (particle.starType === 'large' ? 2.5 : 2);
+            // Draw moderately glowing core
+            const gradient = ctx.createRadialGradient(particle.x, particle.y, 0, particle.x, particle.y, particle.radius * 3);
+            const alpha = Math.floor(particle.opacity * 220).toString(16).padStart(2, '0');
+            gradient.addColorStop(0, particle.color + alpha);
+            gradient.addColorStop(0.3, particle.color + Math.floor(particle.opacity * 150).toString(16).padStart(2, '0'));
+            gradient.addColorStop(0.7, particle.color + Math.floor(particle.opacity * 60).toString(16).padStart(2, '0'));
+            gradient.addColorStop(1, particle.color + '00');
             
             ctx.beginPath();
-            // Vertical spike
-            ctx.moveTo(particle.x, particle.y - spikeLength);
-            ctx.lineTo(particle.x, particle.y + spikeLength);
-            // Horizontal spike
-            ctx.moveTo(particle.x - spikeLength, particle.y);
-            ctx.lineTo(particle.x + spikeLength, particle.y);
+            ctx.arc(particle.x, particle.y, particle.radius * 3, 0, Math.PI * 2);
+            ctx.fillStyle = gradient;
+            ctx.fill();
             
-            ctx.stroke();
-            ctx.restore();
+            // Draw center point
+            ctx.beginPath();
+            ctx.arc(particle.x, particle.y, particle.radius * 0.6, 0, Math.PI * 2);
+            const centerAlpha = Math.floor(particle.opacity * 240).toString(16).padStart(2, '0');
+            ctx.fillStyle = particle.color + centerAlpha;
+            ctx.fill();
           }
-          
-          // Draw moderately glowing core
-          const gradient = ctx.createRadialGradient(particle.x, particle.y, 0, particle.x, particle.y, particle.radius * 3);
-          const alpha = Math.floor(particle.opacity * 220).toString(16).padStart(2, '0');
-          gradient.addColorStop(0, particle.color + alpha);
-          gradient.addColorStop(0.3, particle.color + Math.floor(particle.opacity * 150).toString(16).padStart(2, '0'));
-          gradient.addColorStop(0.7, particle.color + Math.floor(particle.opacity * 60).toString(16).padStart(2, '0'));
-          gradient.addColorStop(1, particle.color + '00');
-          
-          ctx.beginPath();
-          ctx.arc(particle.x, particle.y, particle.radius * 3, 0, Math.PI * 2);
-          ctx.fillStyle = gradient;
-          ctx.fill();
-          
-          // Draw center point
-          ctx.beginPath();
-          ctx.arc(particle.x, particle.y, particle.radius * 0.6, 0, Math.PI * 2);
-          const centerAlpha = Math.floor(particle.opacity * 240).toString(16).padStart(2, '0');
-          ctx.fillStyle = particle.color + centerAlpha;
-          ctx.fill();
         };
         
         drawStar();
 
-        // Draw connections
-        particlesRef.current.slice(i + 1).forEach(otherParticle => {
-          const dx = otherParticle.x - particle.x;
-          const dy = otherParticle.y - particle.y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
+        // Draw connections - disabled on mobile for performance
+        if (!isMobile) {
+          particlesRef.current.slice(i + 1).forEach(otherParticle => {
+            const dx = otherParticle.x - particle.x;
+            const dy = otherParticle.y - particle.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
 
-          // Very subtle connections only between large stars
-          if (distance < 30 && particle.starType === 'large' && otherParticle.starType === 'large' && Math.random() > 0.7) {
-            ctx.beginPath();
-            ctx.moveTo(particle.x, particle.y);
-            ctx.lineTo(otherParticle.x, otherParticle.y);
-            const connectionOpacity = 0.05 * (1 - distance / 30) * particle.opacity * otherParticle.opacity;
-            ctx.strokeStyle = `rgba(203, 213, 225, ${connectionOpacity})`;
-            ctx.lineWidth = 0.1;
-            ctx.stroke();
-          }
-        });
+            // Very subtle connections only between large stars
+            if (distance < 30 && particle.starType === 'large' && otherParticle.starType === 'large' && Math.random() > 0.7) {
+              ctx.beginPath();
+              ctx.moveTo(particle.x, particle.y);
+              ctx.lineTo(otherParticle.x, otherParticle.y);
+              const connectionOpacity = 0.05 * (1 - distance / 30) * particle.opacity * otherParticle.opacity;
+              ctx.strokeStyle = `rgba(203, 213, 225, ${connectionOpacity})`;
+              ctx.lineWidth = 0.1;
+              ctx.stroke();
+            }
+          });
+        }
       });
 
       animationFrameRef.current = requestAnimationFrame(animate);

@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiMessageCircle, FiX, FiSend, FiUser, FiCpu } from 'react-icons/fi';
+import { FiMessageCircle, FiX, FiSend, FiUser, FiCpu, FiHelpCircle } from 'react-icons/fi';
 
 interface Message {
   id: string;
@@ -13,6 +13,8 @@ interface Message {
 
 export default function ChatBot() {
   const [isOpen, setIsOpen] = useState(false);
+  const [showSuggestions, setShowSuggestions] = useState(true);
+  const [hasAskedQuestion, setHasAskedQuestion] = useState(false);
 
   // Allow other components to open the chatbot
   useEffect(() => {
@@ -57,6 +59,12 @@ export default function ChatBot() {
   const sendMessage = async (messageText?: string) => {
     const textToSend = messageText || input;
     if (!textToSend.trim() || isLoading) return;
+
+    // Mark that user has asked a question and hide suggestions
+    if (!hasAskedQuestion) {
+      setHasAskedQuestion(true);
+      setShowSuggestions(false);
+    }
 
     const userMessage: Message = {
       id: Date.now().toString(),
@@ -113,6 +121,10 @@ export default function ChatBot() {
     }
   };
 
+  const handleSendClick = () => {
+    sendMessage();
+  };
+
   const suggestedQuestions = [
     "What's your experience with React?",
     "Tell me about your internships",
@@ -150,7 +162,7 @@ export default function ChatBot() {
               
               {/* Tooltip on hover */}
               <div className="absolute bottom-full right-0 mb-2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-                <div className="bg-gray-900 text-white text-xs rounded-lg px-3 py-2 whitespace-nowrap">
+                <div className="bg-gray-900 dark:bg-gray-900 text-white text-xs rounded-lg px-3 py-2 whitespace-nowrap">
                   Chat with my AI Assistant
                   <div className="absolute top-full right-4 w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[4px] border-t-gray-900"></div>
                 </div>
@@ -173,8 +185,8 @@ export default function ChatBot() {
             {/* Header */}
             <div className="bg-gradient-to-r from-primary-500 to-accent-500 p-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
-                  <FiCpu className="w-5 h-5 text-white" />
+                <div className="w-10 h-10 bg-gray-800/80 dark:bg-white/20 rounded-full flex items-center justify-center">
+                  <FiCpu className="w-5 h-5 text-white dark:text-white" />
                 </div>
                 <div>
                   <h3 className="text-white font-semibold">Kazmain's AI Assistant</h3>
@@ -217,7 +229,7 @@ export default function ChatBot() {
                     className={`max-w-[80%] p-3 rounded-2xl ${
                       message.role === 'user'
                         ? 'bg-primary-500/20 text-white'
-                        : 'bg-white/5 text-gray-300'
+                        : 'bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300'
                     }`}
                   >
                     <p className="text-sm leading-relaxed whitespace-pre-wrap">{message.content}</p>
@@ -239,7 +251,7 @@ export default function ChatBot() {
                   <div className="w-8 h-8 rounded-full bg-accent-500/20 flex items-center justify-center">
                     <FiCpu className="w-4 h-4 text-accent-400" />
                   </div>
-                  <div className="bg-white/5 p-3 rounded-2xl">
+                  <div className="bg-gray-100 dark:bg-white/5 p-3 rounded-2xl">
                     <div className="flex gap-1">
                       <motion.div
                         animate={{ y: [0, -5, 0] }}
@@ -263,29 +275,52 @@ export default function ChatBot() {
               <div ref={messagesEndRef} />
             </div>
 
-            {/* Suggested Questions - Show when not loading and input is empty */}
-            {!isLoading && input === '' && (
-              <div className="px-4 pb-2">
-                <p className="text-xs text-gray-500 mb-2">Suggested questions:</p>
-                <div className="flex flex-wrap gap-2">
-                  {suggestedQuestions.map((question, idx) => (
-                    <motion.button
-                      key={idx}
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ delay: idx * 0.05 }}
-                      onClick={() => {
-                        setInput(question);
-                        sendMessage(question);
-                      }}
-                      className="text-xs px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full text-gray-400 hover:text-white transition-all"
-                    >
-                      {question}
-                    </motion.button>
-                  ))}
-                </div>
-              </div>
-            )}
+            {/* Suggested Questions Section */}
+            <div className="px-4 pb-2">
+              {/* Toggle button - only show after first question */}
+              {hasAskedQuestion && (
+                <button
+                  onClick={() => setShowSuggestions(!showSuggestions)}
+                  className="flex items-center gap-2 text-xs text-gray-600 dark:text-gray-500 hover:text-gray-800 dark:hover:text-gray-300 mb-2 transition-colors"
+                >
+                  <FiHelpCircle className="w-3 h-3" />
+                  {showSuggestions ? 'Hide suggestions' : 'Show suggestions'}
+                </button>
+              )}
+              
+              {/* Suggestions - Show by default initially, then based on toggle */}
+              <AnimatePresence>
+                {showSuggestions && !isLoading && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    {!hasAskedQuestion && (
+                      <p className="text-xs text-gray-600 dark:text-gray-500 mb-2">Suggested questions:</p>
+                    )}
+                    <div className="flex flex-wrap gap-2">
+                      {suggestedQuestions.map((question, idx) => (
+                        <motion.button
+                          key={idx}
+                          initial={{ opacity: 0, scale: 0.9 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          transition={{ delay: idx * 0.05 }}
+                          onClick={() => {
+                            setInput(question);
+                            sendMessage(question);
+                          }}
+                          className="text-xs px-3 py-1.5 bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 border border-gray-300 dark:border-white/10 rounded-full text-gray-700 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-all"
+                        >
+                          {question}
+                        </motion.button>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
 
             {/* Input */}
             <div className="p-4 border-t border-white/10">
@@ -296,13 +331,13 @@ export default function ChatBot() {
                   onChange={(e) => setInput(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && sendMessage()}
                   placeholder="Ask about my professional background..."
-                  className="flex-1 px-4 py-2 bg-white/5 border border-white/10 rounded-full text-sm text-white placeholder-gray-500 focus:outline-none focus:border-primary-500/50 transition-colors"
+                  className="flex-1 px-4 py-2 bg-gray-100 dark:bg-white/5 border border-gray-300 dark:border-white/10 rounded-full text-sm text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-500 focus:outline-none focus:border-primary-500/50 transition-colors"
                   disabled={isLoading}
                 />
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  onClick={sendMessage}
+                  onClick={handleSendClick}
                   disabled={!input.trim() || isLoading}
                   className="w-10 h-10 bg-gradient-to-r from-primary-500 to-accent-500 rounded-full flex items-center justify-center text-white disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
                 >

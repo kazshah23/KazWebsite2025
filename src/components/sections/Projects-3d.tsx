@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { portfolioData } from '@/data/portfolio';
 import { FiGithub, FiExternalLink, FiCode, FiStar, FiLayers, FiCpu, FiPackage, FiShoppingCart, FiMapPin, FiGrid, FiImage, FiLink, FiTarget, FiTrendingUp, FiActivity, FiRefreshCw } from 'react-icons/fi';
-import { SiRobotframework } from 'react-icons/si';
 import { HiOutlineSparkles } from 'react-icons/hi';
 
 const categories = [
@@ -19,7 +18,7 @@ const categories = [
 
 // Get unique icon for each project based on its title or category
 const getProjectIcon = (project: typeof portfolioData.projects[0]) => {
-  const iconMap: { [key: string]: any } = {
+  const iconMap: { [key: string]: React.ComponentType<{ className?: string }> } = {
     'Automated T-Shirt Business Pipeline': FiShoppingCart,
     'Openflights Data Analysis': FiMapPin,
     'Labyrinth Solver': FiGrid,
@@ -308,7 +307,7 @@ export default function Projects3D() {
   };
 
   return (
-    <section id="projects" className="py-20 relative">
+    <section id="projects" className="py-20 md:py-20 pt-24 relative">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary-500/5 to-transparent" />
       
       <motion.div

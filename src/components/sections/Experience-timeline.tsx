@@ -427,7 +427,7 @@ export default function ExperienceTimeline() {
             <span className="gradient-text">Professional Journey</span>
           </h2>
           <p className="text-lg text-gray-400 max-w-3xl mx-auto">
-            Explore my career progression and the impact I&apos;ve made at each organization
+            Explore my career progression and the impact I've made at each organization
           </p>
         </motion.div>
 

@@ -6,7 +6,6 @@ import { useTheme } from '@/contexts/ThemeContext';
 import { FiSun, FiMoon, FiMenu, FiX, FiHome, FiUser, FiBriefcase, FiFolder, FiMail } from 'react-icons/fi';
 import Link from 'next/link';
 import Image from 'next/image';
-import { portfolioData } from '@/data/portfolio';
 
 const navItems = [
   { name: 'Home', href: '#home', icon: FiHome },
@@ -54,7 +53,7 @@ export default function Navigation() {
         className="hidden lg:block fixed left-0 top-0 h-full w-20 z-50"
       >
         {/* Background with glass effect */}
-        <div className="absolute inset-0 bg-gray-900/90 backdrop-blur-xl border-r border-primary-500/30" />
+        <div className="absolute inset-0 bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border-r border-gray-300 dark:border-primary-500/30" />
         
         {/* Gradient accent line */}
         <div className="absolute right-0 top-0 bottom-0 w-px bg-gradient-to-b from-primary-500 to-accent-500" />
@@ -110,7 +109,7 @@ export default function Navigation() {
                       className={`relative flex items-center justify-center w-11 h-11 rounded-lg transition-all duration-200 ${
                         isActive 
                           ? 'text-primary-300' 
-                          : 'text-gray-400 hover:text-primary-300 hover:bg-primary-500/10'
+                          : 'text-gray-600 dark:text-gray-400 hover:text-primary-500 dark:hover:text-primary-300 hover:bg-primary-500/10'
                       }`}
                     >
                       <Icon className="w-5 h-5" />
@@ -118,7 +117,7 @@ export default function Navigation() {
                     
                     {/* Enhanced Tooltip */}
                     <div className="absolute left-full ml-4 px-3 py-2 bg-background/95 backdrop-blur-xl rounded-lg border border-primary-500/20 opacity-0 pointer-events-none group-hover:opacity-100 transition-all duration-200 whitespace-nowrap shadow-xl z-50">
-                      <span className="text-sm font-medium text-white">{item.name}</span>
+                      <span className="text-sm font-medium text-gray-900 dark:text-white">{item.name}</span>
                       <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1 w-2 h-2 bg-background/95 rotate-45 border-l border-b border-primary-500/20" />
                     </div>
                   </motion.div>
@@ -163,7 +162,7 @@ export default function Navigation() {
         className="lg:hidden fixed top-0 left-0 right-0 z-50"
       >
         <div className={`transition-all duration-300 ${
-          isScrolled ? 'bg-gray-900/90 backdrop-blur-xl border-b border-primary-500/20' : 'bg-gray-900/80 backdrop-blur-sm'
+          isScrolled ? 'bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border-b border-gray-200 dark:border-primary-500/20' : 'bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm'
         }`}>
           <div className="container mx-auto px-6 py-4">
             <div className="flex items-center justify-between">
@@ -217,9 +216,9 @@ export default function Navigation() {
                     transition={{ duration: 0.2 }}
                   >
                     {isMobileMenuOpen ? (
-                      <FiX className="w-5 h-5 text-gray-300" />
+                      <FiX className="w-5 h-5 text-gray-700 dark:text-gray-300" />
                     ) : (
-                      <FiMenu className="w-5 h-5 text-gray-300" />
+                      <FiMenu className="w-5 h-5 text-gray-700 dark:text-gray-300" />
                     )}
                   </motion.div>
                 </motion.button>
@@ -256,7 +255,7 @@ export default function Navigation() {
                           className={`flex items-center gap-4 px-4 py-3 rounded-xl transition-all ${
                             isActive
                               ? 'bg-gradient-to-r from-primary-500/20 to-accent-500/20 border border-primary-500/30 text-primary-300'
-                              : 'hover:bg-primary-500/10 hover:border hover:border-primary-500/20 text-gray-300 hover:text-white'
+                              : 'hover:bg-primary-500/10 hover:border hover:border-primary-500/20 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'
                           }`}
                         >
                           <Icon className="w-5 h-5" />
