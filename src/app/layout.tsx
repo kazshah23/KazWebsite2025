@@ -8,15 +8,15 @@ import { Analytics } from "@vercel/analytics/next";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Kazmain Shah - Full-Stack Developer",
+  title: "Kaz's Portfolio",
   description: "Portfolio of Kazmain Shah - Full-Stack Developer specializing in AI, Cloud Computing, and Data Science. Currently pursuing Master's at UIUC.",
   keywords: "Kazmain Shah, Full-Stack Developer, Software Engineer, UIUC, AI, Machine Learning, Cloud Computing",
   authors: [{ name: "Kazmain Shah" }],
   openGraph: {
-    title: "Kazmain Shah - Full-Stack Developer",
+    title: "Kaz's Portfolio",
     description: "Portfolio showcasing projects in AI, data structures, algorithms, and full-stack development",
     url: "https://kazmainshah.com",
-    siteName: "Kazmain Shah Portfolio",
+    siteName: "Kaz's Portfolio",
     type: "website",
   },
 };

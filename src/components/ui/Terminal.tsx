@@ -1,8 +1,8 @@
 'use client';
 
-import React from 'react';
-import { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { FiTerminal, FiDownload } from 'react-icons/fi';
 import { portfolioData } from '@/data/portfolio';
 
 interface Command {
@@ -15,6 +15,29 @@ export default function Terminal() {
   const [currentInput, setCurrentInput] = useState('');
   const [showCursor, setShowCursor] = useState(true);
   const terminalRef = useRef<HTMLDivElement>(null);
+
+  const handleResumeDownload = async () => {
+    try {
+      const response = await fetch(portfolioData.personal.resume);
+      if (!response.ok) {
+        throw new Error('Failed to fetch resume');
+      }
+      
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Kazmain_Resume_2025.pdf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error('Error downloading resume:', error);
+      // Fallback to direct link
+      window.open(portfolioData.personal.resume, '_blank');
+    }
+  };
 
   // Available commands
   const availableCommands: { [key: string]: () => string | React.ReactElement } = {
@@ -84,13 +107,12 @@ GitHub:   ${portfolioData.social.github}`,
     resume: () => (
       <span>
         Resume ready for download:{' '}
-        <a 
-          href={portfolioData.personal.resume} 
-          download
-          className="text-green-400 underline hover:text-green-300"
+        <button 
+          onClick={handleResumeDownload}
+          className="text-green-400 underline hover:text-green-300 cursor-pointer"
         >
           Kazmain_Resume_2025.pdf
-        </a>
+        </button>
       </span>
     ),
     

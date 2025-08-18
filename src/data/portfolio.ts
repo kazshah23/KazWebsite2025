@@ -4,7 +4,7 @@ export const portfolioData = {
     location: "Hoffman Estates, Illinois",
     email: "kazcareers@gmail.com",
     profileImage: "/images/LinkedinKaz2.jpg",
-    resume: "/Kazmain_Resume_2025.pdf",
+    resume: "/api/resume",
     tagline: "Full-Stack Developer | Data Science Enthusiast | Cloud Computing Expert",
     bio: "Passionate about architecting and optimizing core infrastructure, crafting efficient and secure server-side systems with a focus on data storage, organization, and analytics."
   },

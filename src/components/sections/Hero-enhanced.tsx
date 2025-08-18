@@ -5,8 +5,11 @@ import { FiGithub, FiLinkedin, FiMail, FiDownload } from 'react-icons/fi';
 import { portfolioData } from '@/data/portfolio';
 import ParticleBackground from '@/components/effects/ParticleBackground';
 import Terminal from '@/components/ui/Terminal';
+import { useState } from 'react';
 
 export default function HeroEnhanced() {
+  const [isDownloading, setIsDownloading] = useState(false);
+
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
@@ -27,6 +30,34 @@ export default function HeroEnhanced() {
         ease: "easeOut",
       },
     },
+  };
+
+  const handleResumeDownload = async () => {
+    if (isDownloading) return;
+    
+    setIsDownloading(true);
+    try {
+      const response = await fetch(portfolioData.personal.resume);
+      if (!response.ok) {
+        throw new Error('Failed to fetch resume');
+      }
+      
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Kazmain_Resume_2025.pdf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error('Error downloading resume:', error);
+      // Fallback to direct link
+      window.open(portfolioData.personal.resume, '_blank');
+    } finally {
+      setIsDownloading(false);
+    }
   };
 
   return (
@@ -134,16 +165,16 @@ export default function HeroEnhanced() {
           variants={itemVariants}
           className="flex flex-wrap gap-4 justify-center mb-10"
         >
-          <motion.a
-            href={portfolioData.personal.resume}
-            download
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="px-8 py-3 bg-gradient-to-r from-primary-500 to-accent-500 text-white rounded-full font-medium flex items-center gap-2 hover-glow"
+          <motion.button
+            onClick={handleResumeDownload}
+            disabled={isDownloading}
+            whileHover={!isDownloading ? { scale: 1.05 } : {}}
+            whileTap={!isDownloading ? { scale: 0.95 } : {}}
+            className="px-8 py-3 bg-gradient-to-r from-primary-500 to-accent-500 disabled:from-primary-400 disabled:to-accent-400 text-white rounded-full font-medium flex items-center gap-2 hover-glow cursor-pointer disabled:cursor-not-allowed"
           >
-            <FiDownload />
-            Download Resume
-          </motion.a>
+            <FiDownload className={isDownloading ? 'animate-spin' : ''} />
+            {isDownloading ? 'Downloading...' : 'Download Resume'}
+          </motion.button>
         </motion.div>
 
         <motion.div

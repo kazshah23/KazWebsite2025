@@ -5,8 +5,10 @@ import { FiGithub, FiLinkedin, FiMail, FiDownload, FiArrowRight, FiCpu } from 'r
 import { portfolioData } from '@/data/portfolio';
 import Terminal from '@/components/ui/Terminal';
 import ParticleBackground from '@/components/effects/ParticleBackground';
+import { useState } from 'react';
 
 export default function HeroModern() {
+  const [isDownloading, setIsDownloading] = useState(false);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -28,6 +30,34 @@ export default function HeroModern() {
         duration: 0.5,
       },
     },
+  };
+
+  const handleResumeDownload = async () => {
+    if (isDownloading) return;
+    
+    setIsDownloading(true);
+    try {
+      const response = await fetch(portfolioData.personal.resume);
+      if (!response.ok) {
+        throw new Error('Failed to fetch resume');
+      }
+      
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Kazmain_Resume_2025.pdf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error('Error downloading resume:', error);
+      // Fallback to direct link
+      window.open(portfolioData.personal.resume, '_blank');
+    } finally {
+      setIsDownloading(false);
+    }
   };
 
 
@@ -79,15 +109,15 @@ export default function HeroModern() {
               </motion.h1>
 
               <motion.div variants={itemVariants} className="flex flex-wrap gap-3 mb-8">
-                <a
-                  href={portfolioData.personal.resume}
-                  download
-                  className="group px-4 py-2.5 bg-primary-500 hover:bg-primary-600 text-white rounded-lg font-medium flex items-center gap-2 transition-all transform hover:scale-105 text-sm"
+                <button
+                  onClick={handleResumeDownload}
+                  disabled={isDownloading}
+                  className="group px-4 py-2.5 bg-primary-500 hover:bg-primary-600 disabled:bg-primary-400 disabled:cursor-not-allowed text-white rounded-lg font-medium flex items-center gap-2 transition-all transform hover:scale-105 text-sm cursor-pointer"
                 >
-                  <FiDownload className="w-4 h-4" />
-                  Resume
-                  <FiArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
-                </a>
+                  <FiDownload className={`w-4 h-4 ${isDownloading ? 'animate-spin' : ''}`} />
+                  {isDownloading ? 'Downloading...' : 'Resume'}
+                  <FiArrowRight className={`w-3 h-3 ${!isDownloading ? 'group-hover:translate-x-1' : ''} transition-transform`} />
+                </button>
                 
                 <a
                   href="#contact"
